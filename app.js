@@ -698,9 +698,12 @@
     updateCards();
   }
 
+  // Browsers refuse these windows to a page inside another site, such as itch.io.
+  const canPick = picker => picker in window && window.top === window;
+
   /** Returns { text, isDownload }, or null if nothing was written. */
   async function saveFile(bytes, filename) {
-    if (window.showSaveFilePicker) {
+    if (canPick('showSaveFilePicker')) {
       try {
         const handle = await window.showSaveFilePicker({ suggestedName: filename });
         await writeTo(handle, bytes);
@@ -754,7 +757,7 @@
   async function saveInstruments(patches) {
     const all = new Map(patches.flatMap(instrumentFiles)), saved = patches.map(p => [p, p.bytes.slice()]);
     const list = [...all.keys()].join(', ');
-    if (window.showDirectoryPicker) {
+    if (canPick('showDirectoryPicker')) {
       try {
         const folder = await window.showDirectoryPicker({ mode: 'readwrite' }), names = new Set();
         for await (const name of folder.keys()) names.add(name.toLowerCase());

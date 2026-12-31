@@ -270,6 +270,7 @@
   // A song that is open. `draft` holds its changes, `extras` the names of
   // instruments that wait to be used, and `pinned` the ones from this page.
   const makeEntry = values => ({ file: null, name: '', path: '', ...values, extras: new Set(), pinned: new Map() });
+  const pageTitle = document.title;
   const demoEntry = makeEntry({ name: 'Power Light.smus', path: 'Demo/Power Light.smus', base: sonixDemo().song, title: 'Power Light' });
   for (const [name, source] of Object.entries(sonixDemo().instruments)) demoEntry.pinned.set(name, { ...source, id: `demo:${name}` });
 
@@ -344,7 +345,8 @@
     const title = song.entry.isNew ? song.score.title || 'Untitled' : song.entry.title ?? song.entry.name.replace(/\.smus$/i, '');
     if (song.entry.isNew && song.entry.name !== `${title}.smus`) { song.entry.name = `${title}.smus`; sortSongs(); }
     $('title').textContent = title + (isUnsaved(song.entry) ? ' (changed)' : '');
-    document.title = `${title} – Open Sonix`;
+    // The demo opens by itself, so it leaves the name of the page alone.
+    document.title = song.entry === demoEntry ? pageTitle : `${title} – Open Sonix`;
     $('midi-option').hidden = !song.tracks.slice(4).some(t => t.notes.some(n => n.key !== null));
     score.setSong(song);
     $('position').max = song.ticks - 1;

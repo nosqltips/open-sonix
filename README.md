@@ -61,6 +61,7 @@ tracks, are written back as they were.
 | File | Purpose |
 | --- | --- |
 | `about.html` | The About page |
+| `sitemap.xml`, `robots.txt` | Help search engines find the pages |
 | `engine.js` | Reads songs and instruments, and renders the sound |
 | `views.js` | Draws the score and the tracks |
 | `editor.js` | Edits instrument files |
@@ -78,7 +79,8 @@ tracks, are written back as they were.
 3. Choose **Deploy from a branch**, then `main` and `/ (root)`.
 
 `.nojekyll` tells GitHub to serve the files as they are. `CNAME` holds the address of
-this site, so delete it in your own copy.
+this site, so delete it in your own copy. Also change the address in `sitemap.xml`,
+`robots.txt` and the `canonical` lines.
 
 ## Limits
 

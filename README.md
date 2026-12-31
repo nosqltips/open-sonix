@@ -76,7 +76,8 @@ tracks, are written back as they were.
 2. In the repository, open **Settings**, then **Pages**.
 3. Choose **Deploy from a branch**, then `main` and `/ (root)`.
 
-`.nojekyll` tells GitHub to serve the files as they are.
+`.nojekyll` tells GitHub to serve the files as they are. `CNAME` holds the address of
+this site, so delete it in your own copy.
 
 ## Limits
 

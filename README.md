@@ -8,7 +8,7 @@ Open Sonix is an independent project. It is not connected with the makers or pub
 of Sonix.
 
 Use it at [opensonix.com](https://opensonix.com) or
-[on itch.io](https://nosqltips.itch.io/open_sonix).
+[on itch.io](https://nosqltips.itch.io/open-sonix).
 
 - **Open song…** opens one or more `.smus` files.
 - **Instruments folder…** reads the instruments (`.instr`, `.ss`) for your songs.

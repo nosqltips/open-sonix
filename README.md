@@ -60,6 +60,7 @@ tracks, are written back as they were.
 
 | File | Purpose |
 | --- | --- |
+| `about.html` | The About page |
 | `engine.js` | Reads songs and instruments, and renders the sound |
 | `views.js` | Draws the score and the tracks |
 | `editor.js` | Edits instrument files |

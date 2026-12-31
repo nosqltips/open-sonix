@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Sonix</title>
+<meta name="description" content="Play, view and edit Amiga Sonix songs and instruments in your browser.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Open Sonix</h1>
+  <div class="opening">
+    <button type="button" id="new-song">New song</button>
+    <button type="button" id="open-files" title="Opens songs only. Choose their Instruments folder as well.">Open song…</button>
+    <button type="button" id="open-instruments" title="The folder that holds the .instr and .ss files">Instruments folder…</button>
+    <button type="button" id="open-folder" title="Opens a folder that holds both Scores and Instruments">Open all music…</button>
+    <button type="button" id="open-demo">Demo song</button>
+    <input type="file" id="folder" webkitdirectory multiple hidden aria-label="Music folder">
+    <input type="file" id="instrument-folder" webkitdirectory multiple hidden aria-label="Instruments folder">
+    <input type="file" id="files" multiple accept=".smus,.instr,.ss" hidden aria-label="Song and instrument files">
+  </div>
+</header>
+<div class="body">
+  <nav id="library" hidden aria-label="Songs">
+    <label for="search">Songs <span id="song-count"></span></label>
+    <input type="search" id="search" placeholder="Find a song">
+    <ul id="songs"></ul>
+  </nav>
+  <main>
+    <section class="transport" aria-label="Player">
+      <div class="buttons">
+        <button type="button" id="rewind" aria-label="Back to the start" title="Back to the start"><svg viewBox="0 0 16 16"><path d="M3 2h2v12H3zM14 2v12L6 8z"/></svg></button>
+        <button type="button" id="back" aria-label="Back one bar" title="Back one bar"><svg viewBox="0 0 16 16"><path d="M8 2v12L1 8zM15 2v12L8 8z"/></svg></button>
+        <button type="button" id="play" class="primary"><svg viewBox="0 0 16 16"><path id="play-icon" d="M4 2l10 6-10 6z"/></svg><span id="play-label">Play</span></button>
+        <button type="button" id="stop" title="Stop and go back to the start"><svg viewBox="0 0 16 16"><path d="M3 3h10v10H3z"/></svg><span>Stop</span></button>
+        <button type="button" id="forward" aria-label="Forward one bar" title="Forward one bar"><svg viewBox="0 0 16 16"><path d="M8 2v12l7-6zM1 2v12l7-6z"/></svg></button>
+      </div>
+      <div class="now">
+        <h2 id="title"></h2>
+        <p><span id="tempo"></span></p>
+      </div>
+      <label class="check"><input type="checkbox" id="loop"> Repeat</label>
+      <label>Volume <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8"></label>
+      <div class="place">
+        <span id="time" class="number"></span>
+        <input type="range" id="position" min="0" max="1" step="1" value="0" aria-label="Position in the song">
+        <span id="length" class="number"></span>
+        <label>Bar <input type="number" id="bar" min="1" value="1"></label> <span id="bars"></span>
+      </div>
+    </section>
+    <section class="settings" aria-label="Sound">
+      <label>Amiga audio filter
+        <select id="filter">
+          <option value="led">On, as Sonix plays</option>
+          <option value="fixed">Power light off</option>
+          <option value="none">None</option>
+        </select>
+      </label>
+      <label>Stereo
+        <select id="width">
+          <option value="1">Amiga, fully apart</option>
+          <option value="0.5">Closer together</option>
+          <option value="0">Mono</option>
+        </select>
+      </label>
+      <label>Machine
+        <select id="system">
+          <option value="ntsc">NTSC</option>
+          <option value="pal">PAL</option>
+        </select>
+      </label>
+    </section>
+    <div id="message" role="status" hidden><span id="message-text"></span> <button type="button" id="message-action" hidden>Choose Instruments folder…</button></div>
+    <section aria-label="Score">
+      <div class="heading">
+        <h3><button type="button" class="fold" aria-expanded="true" aria-controls="score-content">Score</button></h3>
+        <span class="sizes"><button type="button" id="score-smaller" aria-label="Smaller score" title="Smaller">−</button><button type="button" id="score-larger" aria-label="Larger score" title="Larger">+</button></span>
+        <button type="button" id="edit" aria-pressed="false">Edit score</button>
+        <label>Show
+          <select id="staves">
+            <option value="apart">One staff for each track</option>
+            <option value="together">All tracks together</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="follow" checked> Follow the music</label>
+        <label class="check" id="midi-option" hidden><input type="checkbox" id="midi"> MIDI tracks</label>
+      </div>
+      <div id="score-content">
+      <div id="score-tools" class="score-tools" role="region" aria-label="Score editor" hidden></div>
+      <div id="score" tabindex="0" aria-label="Score, scrolls sideways"><div id="ruler" title="Drag to move the playhead"></div><canvas id="score-canvas"></canvas><div id="spacer"></div></div>
+      </div>
+    </section>
+    <section aria-label="Tracks">
+      <div class="heading"><h3><button type="button" class="fold" aria-expanded="true" aria-controls="track-content">Tracks</button></h3> <span class="sizes"><button type="button" id="tracks-smaller" aria-label="Smaller tracks" title="Smaller">−</button><button type="button" id="tracks-larger" aria-label="Larger tracks" title="Larger">+</button></span></div>
+      <div class="tracks" id="track-content">
+        <div id="lanes"></div>
+        <div class="lane-canvas"><canvas id="track-canvas"></canvas></div>
+      </div>
+    </section>
+    <section aria-label="Instruments">
+      <div class="heading"><h3><button type="button" class="fold" aria-expanded="true" aria-controls="instrument-content">Instruments</button></h3><small>Choose one to play or edit it</small><button type="button" id="new-instrument">New instrument…</button></div>
+      <div id="instrument-content">
+        <form id="create" hidden>
+          <label>Name <input type="text" id="create-name" maxlength="24" autocomplete="off" required></label>
+          <label>Start from <select id="create-from"></select></label>
+          <button type="submit" class="primary">Create</button>
+          <button type="button" id="create-cancel">Cancel</button>
+        </form>
+        <ul id="instruments"></ul>
+        <div id="editor" role="group" aria-label="Instrument editor" hidden></div>
+      </div>
+    </section>
+  </main>
+</div>
+<footer>Open Sonix is an independent project, not connected with the makers or publisher of Sonix. Files you open stay on your computer. <a href="https://aminet.net/search?query=smus" target="_blank" rel="noopener">Find SMUS songs on Aminet</a></footer>
+<div id="drop" hidden>Drop a song, instruments or a whole folder</div>
+<script src="engine.js"></script>
+<script src="demo.js"></script>
+<script src="song.js"></script>
+<script src="views.js"></script>
+<script src="editor.js"></script>
+<script src="score-editor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
